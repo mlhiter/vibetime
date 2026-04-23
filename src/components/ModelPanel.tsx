@@ -1,11 +1,24 @@
-function HeatBlock({ level }) {
+import type { CSSProperties } from 'react'
+
+import type { ModelUsageItem } from '../types/dashboard'
+
+function HeatBlock({ level }: { level: number }) {
   return <span className={`lv${level}`}></span>
 }
 
-export function ModelPanel({ modelUsage, heatLevels }) {
+interface ModelPanelProps {
+  modelUsage: ModelUsageItem[]
+  heatLevels: number[]
+}
+
+export function ModelPanel({ modelUsage, heatLevels }: ModelPanelProps) {
   return (
     <>
-      <article className="models surface-l1" data-enter style={{ '--delay': '260ms' }}>
+      <article
+        className="models surface-l1"
+        data-enter
+        style={{ '--delay': '260ms' } as CSSProperties}
+      >
         <div className="section-head">
           <h3>模型使用占比</h3>
           <p>过去 7 天</p>
@@ -24,7 +37,11 @@ export function ModelPanel({ modelUsage, heatLevels }) {
         </ul>
       </article>
 
-      <article className="rhythm surface-l1" data-enter style={{ '--delay': '320ms' }}>
+      <article
+        className="rhythm surface-l1"
+        data-enter
+        style={{ '--delay': '320ms' } as CSSProperties}
+      >
         <div className="section-head">
           <h3>专注热力</h3>
           <p>本周活跃时段</p>

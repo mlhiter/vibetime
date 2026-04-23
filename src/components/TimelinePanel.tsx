@@ -1,6 +1,18 @@
-export function TimelinePanel({ timeline }) {
+import type { CSSProperties } from 'react'
+
+import type { Timeline } from '../types/dashboard'
+
+interface TimelinePanelProps {
+  timeline: Timeline
+}
+
+export function TimelinePanel({ timeline }: TimelinePanelProps) {
   return (
-    <section className="timeline surface-l1" data-enter style={{ '--delay': '220ms' }}>
+    <section
+      className="timeline surface-l1"
+      data-enter
+      style={{ '--delay': '220ms' } as CSSProperties}
+    >
       <div className="section-head">
         <h3>{timeline.title}</h3>
         <p>{timeline.subtitle}</p>

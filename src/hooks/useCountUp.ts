@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
 
-function formatValue(value, format) {
+import type { MetricFormat } from '../types/dashboard'
+
+export interface CountUpOptions {
+  delayMs?: number
+  durationMs?: number
+}
+
+export function formatMetricValue(value: number, format: MetricFormat) {
   if (format === 'compact') {
     return new Intl.NumberFormat('en-US', {
       notation: 'compact',
-      maximumFractionDigits: 1
+      maximumFractionDigits: 1,
     }).format(value)
   }
 
@@ -15,13 +22,24 @@ function formatValue(value, format) {
   return value.toFixed(1)
 }
 
-export function useCountUp(targetValue, format, options = {}) {
+function prefersReducedMotion() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false
+  }
+
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+export function useCountUp(
+  targetValue: number,
+  format: MetricFormat,
+  options: CountUpOptions = {}
+) {
   const { delayMs = 320, durationMs = 720 } = options
-  const supportsMatchMedia = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-  const reduceMotion = supportsMatchMedia
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
-  const [displayValue, setDisplayValue] = useState(() => formatValue(reduceMotion ? targetValue : 0, format))
+  const reduceMotion = prefersReducedMotion()
+  const [displayValue, setDisplayValue] = useState(() =>
+    formatMetricValue(reduceMotion ? targetValue : 0, format)
+  )
 
   useEffect(() => {
     if (reduceMotion) {
@@ -32,11 +50,11 @@ export function useCountUp(targetValue, format, options = {}) {
     let timeoutId = 0
     const startAt = typeof performance !== 'undefined' ? performance.now() : Date.now()
 
-    const tick = (now) => {
+    const tick = (now: number) => {
       const progress = Math.min((now - startAt) / durationMs, 1)
-      const eased = 1 - Math.pow(1 - progress, 4)
+      const eased = 1 - (1 - progress) ** 4
       const next = targetValue * eased
-      setDisplayValue(formatValue(next, format))
+      setDisplayValue(formatMetricValue(next, format))
 
       if (progress < 1) {
         rafId = requestAnimationFrame(tick)
@@ -54,7 +72,7 @@ export function useCountUp(targetValue, format, options = {}) {
   }, [delayMs, durationMs, format, reduceMotion, targetValue])
 
   if (reduceMotion) {
-    return formatValue(targetValue, format)
+    return formatMetricValue(targetValue, format)
   }
 
   return displayValue
