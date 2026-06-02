@@ -1,4 +1,11 @@
-export type DashboardRoutePath = '/' | '/sessions' | '/models' | '/cost' | '/settings'
+export type DashboardRoutePath =
+  | '/'
+  | '/sessions'
+  | '/projects'
+  | '/agents'
+  | '/models'
+  | '/cost'
+  | '/settings'
 export type DashboardRange = 'today' | '7d' | '30d'
 
 export type MetricFormat = 'decimal' | 'compact' | 'integer'
@@ -48,6 +55,15 @@ export interface ModelUsageItem {
   percent: number
 }
 
+export interface DimensionUsageItem {
+  name: string
+  sessions: number
+  hours: number
+  tokens: number
+  costUsd: number
+  percent: number
+}
+
 export interface Budget {
   title: string
   message: string
@@ -60,7 +76,23 @@ export interface SummaryItem {
   value: string
 }
 
-export interface DashboardData {
+export interface DashboardSnapshot {
+  metrics: Metric[]
+  timeline: Timeline
+  modelUsage: ModelUsageItem[]
+  projectUsage: DimensionUsageItem[]
+  agentUsage: DimensionUsageItem[]
+  heatLevels: number[]
+  budget: Budget
+  summary: SummaryItem[]
+}
+
+export interface DashboardSnapshotResponse extends DashboardSnapshot {
+  range: DashboardRange
+  generatedAt: string
+}
+
+export interface DashboardData extends DashboardSnapshot {
   brand: Brand
   navItems: NavItem[]
   goal: Goal
@@ -68,11 +100,5 @@ export interface DashboardData {
   title: string
   rangeOptions: RangeOption[]
   defaultRange: DashboardRange
-  metrics: Metric[]
-  timeline: Timeline
-  modelUsage: ModelUsageItem[]
-  heatLevels: number[]
   actions: string[]
-  budget: Budget
-  summary: SummaryItem[]
 }

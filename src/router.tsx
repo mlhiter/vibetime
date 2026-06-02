@@ -5,12 +5,14 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 
+import { AgentsPage } from './routes/AgentsPage'
 import { CostPage } from './routes/CostPage'
 import { validateDashboardSearch } from './lib/dashboardSearch'
 import { DashboardLayout } from './routes/DashboardLayout'
 import { ModelsPage } from './routes/ModelsPage'
 import { NotFoundPage } from './routes/NotFoundPage'
 import { OverviewPage } from './routes/OverviewPage'
+import { ProjectsPage } from './routes/ProjectsPage'
 import { SessionsPage } from './routes/SessionsPage'
 import { SettingsPage } from './routes/SettingsPage'
 
@@ -30,6 +32,18 @@ const sessionsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: 'sessions',
   component: SessionsPage,
+})
+
+const projectsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'projects',
+  component: ProjectsPage,
+})
+
+const agentsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'agents',
+  component: AgentsPage,
 })
 
 const modelsRoute = createRoute({
@@ -53,6 +67,8 @@ const settingsRoute = createRoute({
 const routeTree = rootRoute.addChildren([
   overviewRoute,
   sessionsRoute,
+  projectsRoute,
+  agentsRoute,
   modelsRoute,
   costRoute,
   settingsRoute,

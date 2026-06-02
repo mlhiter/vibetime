@@ -1,0 +1,42 @@
+{
+  "title": "Vibetime agent monitoring support",
+  "slug": "vibetime-agent-monitoring-support",
+  "created_at": "2026-06-02T07:32:45+00:00",
+  "status": "completed",
+  "approval": {
+    "required": null,
+    "granted": null,
+    "notes": ""
+  },
+  "packets": [
+    {
+      "id": "A",
+      "status": "completed",
+      "objective": "Discover local Codex and Claude Code log structure"
+    },
+    {
+      "id": "B",
+      "status": "completed",
+      "objective": "Implement parser module and CLI commands"
+    },
+    {
+      "id": "C",
+      "status": "completed",
+      "objective": "Add tests and docs"
+    },
+    {
+      "id": "D",
+      "status": "completed",
+      "objective": "Run verification"
+    }
+  ],
+  "verification": {
+    "status": "passed",
+    "checks": [
+      "bun run check",
+      "bun run format:check",
+      "codex dry-run import to tmp",
+      "claude-code dry-run import to tmp"
+    ]
+  }
+}

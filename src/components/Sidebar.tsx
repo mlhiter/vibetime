@@ -18,7 +18,9 @@ export function Sidebar({ brand, navItems, goal }: SidebarProps) {
   return (
     <aside className="sidebar surface-l1">
       <div className="brand" data-enter style={{ '--delay': '0ms' } as CSSProperties}>
-        <div className="brand-mark" aria-hidden="true"></div>
+        <div className="brand-mark" aria-hidden="true">
+          <img className="brand-mark-logo" src="/brand/logos/variant-01-chrono-pulse.svg" alt="" />
+        </div>
         <div>
           <p className="brand-eyebrow">{brand.eyebrow}</p>
           <h1>{brand.title}</h1>

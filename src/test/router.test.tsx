@@ -35,6 +35,32 @@ describe('router navigation', () => {
     expect(screen.getByRole('link', { name: '7 天' })).toHaveClass('range-btn-active')
   })
 
+  it('renders project and agent metric routes', async () => {
+    const projectRouter = createAppRouter({
+      history: createMemoryHistory({
+        initialEntries: ['/projects?range=7d'],
+      }),
+    })
+
+    const { unmount } = render(<RouterProvider router={projectRouter} />)
+
+    expect(await screen.findByRole('heading', { name: '项目分析' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: '项目使用量' })).toBeInTheDocument()
+
+    unmount()
+
+    const agentRouter = createAppRouter({
+      history: createMemoryHistory({
+        initialEntries: ['/agents?range=7d'],
+      }),
+    })
+
+    render(<RouterProvider router={agentRouter} />)
+
+    expect(await screen.findByRole('heading', { name: 'Agent 分析' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: 'Agent 使用量' })).toBeInTheDocument()
+  })
+
   it('updates range in search params when selecting a range button', async () => {
     const router = createAppRouter({
       history: createMemoryHistory({

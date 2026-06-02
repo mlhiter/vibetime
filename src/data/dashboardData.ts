@@ -8,6 +8,8 @@ export const dashboardData: DashboardData = {
   navItems: [
     { label: '总览', to: '/' },
     { label: '会话', to: '/sessions' },
+    { label: '项目', to: '/projects' },
+    { label: 'Agent', to: '/agents' },
     { label: '模型', to: '/models' },
     { label: '成本', to: '/cost' },
     { label: '设置', to: '/settings' },
@@ -76,6 +78,17 @@ export const dashboardData: DashboardData = {
     { name: 'gpt-5.4', percent: 49 },
     { name: 'claude-sonnet', percent: 33 },
     { name: 'opencode-local', percent: 18 },
+  ],
+  projectUsage: [
+    { name: 'maestro', sessions: 7, hours: 4.4, tokens: 94200, costUsd: 2.98, percent: 41 },
+    { name: 'mspace', sessions: 4, hours: 2.7, tokens: 68500, costUsd: 1.86, percent: 30 },
+    { name: 'devbox', sessions: 3, hours: 1.8, tokens: 41400, costUsd: 0.89, percent: 18 },
+    { name: 'vibetime', sessions: 2, hours: 1.2, tokens: 25800, costUsd: 0.62, percent: 11 },
+  ],
+  agentUsage: [
+    { name: 'codex', sessions: 8, hours: 5.1, tokens: 112300, costUsd: 3.16, percent: 49 },
+    { name: 'claude-code', sessions: 5, hours: 3.2, tokens: 73600, costUsd: 1.82, percent: 32 },
+    { name: 'opencode', sessions: 3, hours: 1.8, tokens: 44000, costUsd: 1.37, percent: 19 },
   ],
   heatLevels: [1, 2, 3, 2, 1, 0, 0, 0, 1, 2, 3, 2, 1, 0, 0, 0, 1, 2, 3, 3, 1],
   actions: ['开始新会话', '导出今日报告', '打开 CLI 历史'],

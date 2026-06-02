@@ -5,8 +5,8 @@ import { useDashboardData } from '../hooks/useDashboardData'
 import { useDashboardRange } from '../hooks/useDashboardRange'
 
 export function SettingsPage() {
-  const data = useDashboardData()
   const activeRange = useDashboardRange()
+  const data = useDashboardData(activeRange)
 
   return (
     <>
@@ -24,7 +24,7 @@ export function SettingsPage() {
 
       <section className="panel-block" data-enter style={{ '--delay': '320ms' } as CSSProperties}>
         <h3>数据源</h3>
-        <p>当前数据来自本地 mock，下一步可接入真实会话与成本 API。</p>
+        <p>支持本地 mock 与后端 API 切换，可通过环境变量控制。</p>
       </section>
 
       <section className="panel-block" data-enter style={{ '--delay': '380ms' } as CSSProperties}>

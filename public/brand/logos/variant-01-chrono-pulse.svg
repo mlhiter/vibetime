@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#2f63d8" role="img" aria-labelledby="title desc">
+  <title id="title">Vibetime logo variant 01 - Chrono Pulse</title>
+  <desc id="desc">A circular time arc crossed by a sharp coding pulse.</desc>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 18.5c-17.6 0-31.5 13.9-31.5 31.5S32.4 81.5 50 81.5 81.5 67.6 81.5 50" stroke-width="4" opacity=".18"/>
+    <path d="M24 54c3.9 14.2 14.8 23.2 27.7 22.7 14.3-.7 25-12.1 25-26.7 0-13.2-8.5-24.2-21.3-27.1" stroke-width="4" opacity=".7"/>
+    <path d="M25.5 47.5 39.8 65 53.2 33.5 74.5 57" stroke-width="5"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="25.5" cy="47.5" r="4.2"/>
+    <circle cx="39.8" cy="65" r="4.2"/>
+    <circle cx="53.2" cy="33.5" r="4.2"/>
+    <circle cx="74.5" cy="57" r="4.2"/>
+  </g>
+</svg>

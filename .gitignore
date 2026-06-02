@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+backend/data/*.sqlite
+backend/data/*.sqlite-*
+tmp
+*.ndjson
 
 # Editor directories and files
 .vscode/*

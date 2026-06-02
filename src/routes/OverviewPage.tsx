@@ -6,8 +6,8 @@ import { useDashboardData } from '../hooks/useDashboardData'
 import { useDashboardRange } from '../hooks/useDashboardRange'
 
 export function OverviewPage() {
-  const data = useDashboardData()
   const activeRange = useDashboardRange()
+  const data = useDashboardData(activeRange)
 
   return (
     <>

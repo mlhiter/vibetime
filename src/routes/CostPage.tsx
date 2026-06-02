@@ -6,8 +6,8 @@ import { useDashboardData } from '../hooks/useDashboardData'
 import { useDashboardRange } from '../hooks/useDashboardRange'
 
 export function CostPage() {
-  const data = useDashboardData()
   const activeRange = useDashboardRange()
+  const data = useDashboardData(activeRange)
   const costMetrics = data.metrics.filter(
     (metric) => metric.label === '今日 Token' || metric.label === '估算成本'
   )

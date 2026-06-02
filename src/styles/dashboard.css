@@ -71,8 +71,17 @@
 .brand-mark {
   width: 34px;
   height: 34px;
+  display: grid;
+  place-items: center;
   border-radius: var(--radius-2);
-  background: linear-gradient(150deg, var(--accent) 0%, oklch(0.65 0.08 220) 100%);
+  background: linear-gradient(150deg, oklch(0.93 0.04 246) 0%, oklch(0.86 0.035 220) 100%);
+  border: 1px solid oklch(0.77 0.045 246 / 0.58);
+}
+
+.brand-mark-logo {
+  width: 26px;
+  height: 26px;
+  display: block;
 }
 
 .brand-eyebrow {
@@ -395,6 +404,71 @@
   background: var(--accent);
 }
 
+.usage-breakdown {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.usage-table {
+  display: grid;
+  gap: 8px;
+}
+
+.usage-header,
+.usage-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.35fr) 64px 76px 86px 76px;
+  align-items: center;
+  gap: 10px;
+}
+
+.usage-header {
+  color: var(--text-2);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 10px;
+}
+
+.usage-row {
+  min-height: 54px;
+  border-radius: var(--radius-2);
+  border: 1px solid var(--line-soft);
+  background: var(--surface-0);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.usage-row > span {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-name {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.usage-name strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.usage-bar {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: oklch(0.85 0.015 248);
+  overflow: hidden;
+}
+
+.usage-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, oklch(0.62 0.12 190) 100%);
+}
+
 .rhythm .heat {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -615,6 +689,18 @@ a.ghost-btn {
 
   .session-row {
     grid-template-columns: 1fr;
+  }
+
+  .usage-header {
+    display: none;
+  }
+
+  .usage-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .usage-name {
+    grid-column: 1 / -1;
   }
 
   .session-bar {
