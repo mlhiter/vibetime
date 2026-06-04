@@ -140,7 +140,7 @@ Routes:
 
 ## Known Tradeoffs
 
-- Codex local logs currently contribute session timing but not token or cost data.
-- Cost is accepted from input sessions but not computed from model pricing.
+- Codex local logs contribute cumulative token totals from `token_count` events when present.
+- Cost is estimated from token totals with local coefficients, not provider billing records.
 - The settings page has placeholder actions.
 - The monitor uses polling instead of file-system watchers for portability.

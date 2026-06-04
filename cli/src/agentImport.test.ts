@@ -66,6 +66,82 @@ describe('agent import parsers', () => {
     expect(session?.endedAt).toBe('2026-06-01T10:15:00.000Z')
   })
 
+  it('parses Codex cumulative token usage from token_count events', () => {
+    const session = parseCodexJsonl(
+      [
+        JSON.stringify({
+          type: 'session_meta',
+          timestamp: '2026-06-01T10:00:00.000Z',
+          payload: {
+            id: 'codex-session-usage',
+            cwd: '/Users/mlhiter/personal-projects/vibetime',
+          },
+        }),
+        JSON.stringify({
+          type: 'turn_context',
+          timestamp: '2026-06-01T10:01:00.000Z',
+          payload: {
+            model: 'gpt-5.5',
+            cwd: '/Users/mlhiter/personal-projects/vibetime',
+          },
+        }),
+        JSON.stringify({
+          type: 'event_msg',
+          timestamp: '2026-06-01T10:02:00.000Z',
+          payload: {
+            type: 'token_count',
+            info: {
+              total_token_usage: {
+                input_tokens: 120,
+                cached_input_tokens: 60,
+                output_tokens: 15,
+                reasoning_output_tokens: 5,
+                total_tokens: 135,
+              },
+              last_token_usage: {
+                input_tokens: 120,
+                output_tokens: 15,
+                total_tokens: 135,
+              },
+            },
+          },
+        }),
+        JSON.stringify({
+          type: 'event_msg',
+          timestamp: '2026-06-01T10:05:00.000Z',
+          payload: {
+            type: 'token_count',
+            info: {
+              total_token_usage: {
+                input_tokens: 160,
+                cached_input_tokens: 80,
+                output_tokens: 20,
+                reasoning_output_tokens: 6,
+                total_tokens: 180,
+              },
+              last_token_usage: {
+                input_tokens: 40,
+                output_tokens: 5,
+                total_tokens: 45,
+              },
+            },
+          },
+        }),
+      ].join('\n'),
+      '/tmp/rollout.jsonl'
+    )
+
+    expect(session).toMatchObject({
+      sessionId: 'codex:codex-session-usage',
+      project: 'vibetime',
+      agent: 'codex',
+      model: 'gpt-5.5',
+      inputTokens: 160,
+      outputTokens: 20,
+      costUsd: 0.00032,
+    })
+  })
+
   it('parses Claude Code usage from assistant messages', () => {
     const session = parseClaudeJsonl(
       [
@@ -103,7 +179,7 @@ describe('agent import parsers', () => {
       model: 'claude-sonnet-4-5',
       inputTokens: 150,
       outputTokens: 40,
-      costUsd: 0,
+      costUsd: 0.000368,
     })
   })
 

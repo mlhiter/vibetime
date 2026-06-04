@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:all": "bun --watch backend/src/index.ts & bun run dev",
+    "dev:all": "bun scripts/dev-with-monitor.ts",
     "backend:dev": "bun --watch backend/src/index.ts",
     "backend:start": "bun backend/src/index.ts",
     "cli": "bun cli/src/index.ts",

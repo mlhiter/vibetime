@@ -7,7 +7,7 @@ Codex Desktop:
 - Default root: `~/.codex/sessions`
 - File type: JSONL
 - Stable fields used by Vibetime: `session_meta.payload.id`, `session_meta.payload.cwd`, `turn_context.payload.cwd`, `turn_context.payload.model`, top-level `timestamp`
-- Limitation: sampled files did not expose stable token or cost usage fields
+- Token mapping: latest cumulative `event_msg.payload.info.total_token_usage.input_tokens` and `output_tokens` from `token_count` events map into `inputTokens` and `outputTokens`
 
 Claude Code:
 
@@ -33,6 +33,5 @@ monitoring.
 
 ## Open Research Questions
 
-- Whether Codex Desktop will expose stable token/cost usage in future local logs.
 - Whether provider pricing should be configured locally or embedded in the app.
 - Which additional providers should be supported after Codex and Claude Code.

@@ -35,6 +35,8 @@ interface CodexSessionAccumulator {
   timestamps: string[]
   cwd: string | null
   model: string | null
+  inputTokens: number
+  outputTokens: number
 }
 
 interface ClaudeSessionAccumulator {
@@ -80,6 +82,10 @@ function asString(value: unknown): string | null {
 
 function asNumber(value: unknown): number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0
+}
+
+function estimateCostUsd(inputTokens: number, outputTokens: number): number {
+  return Number((inputTokens * 0.0000016 + outputTokens * 0.0000032).toFixed(6))
 }
 
 function normalizeIso(value: unknown): string | null {
@@ -272,6 +278,8 @@ export function parseCodexJsonl(content: string, sourcePath: string): SessionInp
     timestamps: [],
     cwd: null,
     model: null,
+    inputTokens: 0,
+    outputTokens: 0,
   }
 
   for (const line of content.split(/\r?\n/)) {
@@ -304,6 +312,15 @@ export function parseCodexJsonl(content: string, sourcePath: string): SessionInp
       accumulator.cwd = asString(payload.cwd) ?? accumulator.cwd
       accumulator.model = asString(payload.model) ?? accumulator.model
     }
+
+    if (entry.type === 'event_msg' && payload.type === 'token_count') {
+      const info = asRecord(payload.info)
+      const totalUsage = asRecord(info?.total_token_usage)
+      if (totalUsage) {
+        accumulator.inputTokens = Math.max(accumulator.inputTokens, asNumber(totalUsage.input_tokens))
+        accumulator.outputTokens = Math.max(accumulator.outputTokens, asNumber(totalUsage.output_tokens))
+      }
+    }
   }
 
   const window = toSessionWindow(accumulator.timestamps)
@@ -320,9 +337,9 @@ export function parseCodexJsonl(content: string, sourcePath: string): SessionInp
     project,
     agent: 'codex',
     model: accumulator.model ?? 'codex',
-    inputTokens: 0,
-    outputTokens: 0,
-    costUsd: 0,
+    inputTokens: Math.round(accumulator.inputTokens),
+    outputTokens: Math.round(accumulator.outputTokens),
+    costUsd: estimateCostUsd(accumulator.inputTokens, accumulator.outputTokens),
   }
 }
 
@@ -390,7 +407,7 @@ export function parseClaudeJsonl(content: string, sourcePath: string): SessionIn
     model: accumulator.model ?? 'claude-code',
     inputTokens: Math.round(accumulator.inputTokens),
     outputTokens: Math.round(accumulator.outputTokens),
-    costUsd: 0,
+    costUsd: estimateCostUsd(accumulator.inputTokens, accumulator.outputTokens),
   }
 }
 

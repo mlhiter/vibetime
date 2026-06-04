@@ -9,7 +9,7 @@
 ## Next
 
 - Add model pricing rules so `costUsd` is computed from known provider/model rates.
-- Improve Codex token extraction when a stable local usage field becomes available.
+- Add richer Codex parser fixtures for old rollout files and unusual `token_count` variants.
 - Add monitor health status to the dashboard settings or action panel.
 - Add empty/error states for API-backed dashboards.
 - Add provider parser fixtures for larger real-world log variants.

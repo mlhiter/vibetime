@@ -22,10 +22,11 @@ models, and cost.
 
 ```bash
 bun install
-bun run backend:dev
-bun run cli -- monitor-agents --server http://localhost:8787
-VITE_DATA_SOURCE=api VITE_API_BASE_URL=http://localhost:8787 bun run dev
+bun run dev:all
 ```
+
+`dev:all` starts the backend, waits for `/api/v1/healthz`, starts
+`monitor-agents`, and launches the frontend in API mode.
 
 Quality:
 
@@ -93,8 +94,9 @@ Monitor state is stored at `./tmp/agent-monitor-state.json` by default. The
 state tracks file metadata and synced session fingerprints to avoid duplicate
 syncs.
 
-Known limitation: sampled Codex Desktop logs do not expose stable token or cost
-usage, so Codex sessions currently sync with zero token and cost fields.
+Codex rollout logs expose cumulative `token_count` events. The parser reads the
+latest cumulative input/output totals and derives `costUsd` as an estimate for
+dashboard trends. Treat this as directional usage, not billing-grade accounting.
 
 ## Documentation Baseline
 

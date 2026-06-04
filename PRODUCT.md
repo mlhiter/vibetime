@@ -27,7 +27,7 @@ pressure.
 - Local-first data wins over remote SaaS integration. Logs are read from local machine paths and stored in local SQLite.
 - Sessions are normalized through `SessionInput` before storage or dashboard aggregation.
 - Project and agent dimensions are first-class analytics surfaces, not filters hidden inside a settings page.
-- Codex token/cost fields remain zero until local logs expose a reliable usage source.
+- Codex token totals come from rollout `token_count` events when present; cost remains an estimate for trend awareness.
 
 ## Out of Scope
 

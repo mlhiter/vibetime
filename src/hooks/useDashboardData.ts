@@ -10,6 +10,7 @@ import type {
 
 const cachedSnapshots = new Map<DashboardRange, DashboardSnapshot>()
 const inflightSnapshots = new Map<DashboardRange, Promise<DashboardSnapshot>>()
+const apiRefreshIntervalMs = 10000
 
 function normalizeApiBaseUrl(): string {
   const envBaseUrl = import.meta.env.VITE_API_BASE_URL
@@ -51,11 +52,6 @@ async function fetchDashboardSnapshot(range: DashboardRange): Promise<DashboardS
 }
 
 async function loadDashboardSnapshot(range: DashboardRange): Promise<DashboardSnapshot> {
-  const cached = cachedSnapshots.get(range)
-  if (cached) {
-    return cached
-  }
-
   const inflight = inflightSnapshots.get(range)
   if (inflight) {
     return inflight
@@ -119,18 +115,24 @@ export function useDashboardData(
 
     let cancelled = false
 
-    void loadDashboardSnapshot(activeRange)
-      .then((nextSnapshot) => {
-        if (!cancelled) {
-          setResolvedSnapshot({ range: activeRange, snapshot: nextSnapshot })
-        }
-      })
-      .catch((error) => {
-        console.error('[vibetime] failed to fetch dashboard snapshot', error)
-      })
+    const refresh = () => {
+      void loadDashboardSnapshot(activeRange)
+        .then((nextSnapshot) => {
+          if (!cancelled) {
+            setResolvedSnapshot({ range: activeRange, snapshot: nextSnapshot })
+          }
+        })
+        .catch((error) => {
+          console.error('[vibetime] failed to fetch dashboard snapshot', error)
+        })
+    }
+
+    refresh()
+    const intervalId = window.setInterval(refresh, apiRefreshIntervalMs)
 
     return () => {
       cancelled = true
+      window.clearInterval(intervalId)
     }
   }, [activeRange])
 

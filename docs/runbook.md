@@ -8,6 +8,17 @@ bun install
 
 ## Run Backend
 
+Full local stack:
+
+```bash
+bun run dev:all
+```
+
+This starts the backend, waits for `/api/v1/healthz`, starts automatic agent
+monitoring, and launches the API-backed frontend.
+
+Backend only:
+
 ```bash
 bun run backend:dev
 ```
@@ -21,6 +32,9 @@ curl http://localhost:8787/api/v1/healthz
 ```
 
 ## Run Agent Monitor
+
+`bun run dev:all` starts the monitor automatically. Run it manually only for
+ingestion debugging:
 
 ```bash
 bun run cli -- monitor-agents --server http://localhost:8787
@@ -124,9 +138,10 @@ bun run cli -- import-claude --since all --limit 20 --out ./tmp/claude.ndjson
 
 ### Codex sessions have zero tokens
 
-This is expected for sampled Codex Desktop rollout logs. Timing, project, agent,
-and model context are recorded; token and cost fields remain zero until a stable
-usage field is available.
+Check whether the source rollout file contains `event_msg` entries whose payload
+type is `token_count`. Current Codex rollout logs usually expose cumulative
+input/output totals there. If token values remain zero, the file likely predates
+that event shape or the session ended before usage was emitted.
 
 ### Vitest fails on macOS native binding policy
 

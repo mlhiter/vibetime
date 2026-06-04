@@ -30,25 +30,16 @@ Install dependencies:
 bun install
 ```
 
-Start the backend:
+Start the local app stack:
 
 ```bash
-bun run backend:dev
+bun run dev:all
 ```
 
-Start automatic local agent monitoring in another terminal:
+This starts the backend, the automatic local agent monitor, and the API-backed
+Vite frontend together.
 
-```bash
-bun run cli -- monitor-agents --server http://localhost:8787
-```
-
-Start the frontend:
-
-```bash
-VITE_DATA_SOURCE=api VITE_API_BASE_URL=http://localhost:8787 bun run dev
-```
-
-Open the dashboard at the Vite local URL, usually `http://localhost:5173`.
+Open the dashboard at the Vite local URL printed by the command.
 
 ## Agent Monitoring
 
@@ -57,6 +48,9 @@ Codex and Claude Code logs, converts changed sessions into the shared
 `SessionInput` contract, and syncs them to the backend. The monitor keeps local
 state in `./tmp/agent-monitor-state.json` so the same session is not sent again
 unless the source file changes.
+
+`bun run dev:all` starts this monitor automatically. Run it manually only when
+debugging ingestion separately:
 
 ```bash
 bun run cli -- monitor-agents --server http://localhost:8787
@@ -80,7 +74,8 @@ Default roots:
 Known mapping limits:
 
 - Claude Code contributes token data from `message.usage`.
-- Codex Desktop rollout logs expose stable timing, cwd, and model context in sampled files, but no stable token or cost field. Codex sessions are recorded with `inputTokens=0`, `outputTokens=0`, and `costUsd=0` until a reliable source appears.
+- Codex rollout logs contribute timing, cwd, model context, and cumulative token data from `token_count` events.
+- `costUsd` is an estimate derived from token totals. It is useful for dashboard trends, not billing-grade accounting.
 
 ## Backend API
 

@@ -24,7 +24,7 @@
 
 ## Known Limitations
 
-- Codex token and cost fields are zero because sampled Codex logs lack stable usage fields.
-- Claude Code cost is not computed from pricing.
+- Cost is estimated from local token coefficients rather than provider billing records.
+- Older Codex rollout files may still lack `token_count` events and import with zero tokens.
 - Settings page actions are placeholders.
 - Monitor sync writes SQLite data and requires explicit `--server`.
